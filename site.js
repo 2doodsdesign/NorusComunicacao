@@ -1,8 +1,14 @@
 const header = document.querySelector('.site-header');
 const toggle = header?.querySelector('.menu-toggle');
 const menu = header?.querySelector('nav');
-const mobile = window.matchMedia('(max-width: 50rem)');
+const mobile = window.matchMedia('(max-width: 70rem)');
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if ('ResizeObserver' in window && header) {
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--sticky-offset', `${header.offsetHeight}px`);
+  }).observe(header);
+}
 
 function closeMenu(returnFocus = false) {
   header.classList.remove('menu-open');
