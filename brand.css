@@ -1,9 +1,4 @@
-@font-face {font-family:'Manrope';src:url('assets/visevo/Manrope-Variable.woff2') format('woff2');font-weight:200 800;font-display:swap;}
-@font-face {font-family:'Cormorant Garamond';src:url('assets/visevo/CormorantGaramond-Variable.woff2') format('woff2');font-weight:300 700;font-display:swap;}
-:root {
-  --violet:#5528A5; --coral:#FF8B63; --paper:#FAF7F1;
-  --ink:#21152F; --muted:#695D76; --line:#D9CFE2; --surface:#F0EAF6; --white:#FFFFFF;
-  --font-body:'Manrope',system-ui,sans-serif;
-  --font-heading:'Cormorant Garamond',Georgia,serif;
-  --gutter:clamp(1.25rem,5vw,5rem); --header-height:7rem;
-}
+@font-face{font-family:'Inter';src:url('assets/gdf/Inter-Regular.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Inter';src:url('assets/gdf/Inter-Medium.woff2') format('woff2');font-weight:500;font-display:swap;}
+@font-face{font-family:'Inter';src:url('assets/gdf/Inter-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap;}
+:root{--petroleum:#102F38;--bronze:#B78B5B;--paper:#F5F2EB;--ink:#20262B;--muted:#54646A;--line:#D5D1C8;--surface:#EAE7DF;--white:#FFFFFF;--font-body:'Inter',system-ui,sans-serif;--font-heading:'Inter',system-ui,sans-serif;--gutter:clamp(1.25rem,5vw,5rem);--header-height:7rem;}

@@ -1,6 +1,6 @@
 [build]
   base = "."
-  command = "node publicar-visevo.mjs"
+  command = "node publicar-gdf.mjs"
   publish = "dist"
 
 [build.environment]
