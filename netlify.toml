@@ -1,3 +1,7 @@
 [build]
-  command = ""
-  publish = "."
+  base = "."
+  command = "node publicar-visevo.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
