@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="288" viewBox="0 0 640 288" fill="none">
+ <defs>
+  <pattern id="shine" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0v7" stroke="#F5F2EB" stroke-width="2"/></pattern>
+  <pattern id="cross" width="40" height="16" patternUnits="userSpaceOnUse"><path d="m0 16 20-16 20 16" stroke="#F5F2EB" stroke-width="1.8"/></pattern>
+  <pattern id="side" width="16" height="36" patternUnits="userSpaceOnUse"><path d="M0 0l16 18L0 36" stroke="#F5F2EB" stroke-width="1.5"/></pattern>
+ </defs>
+ <path fill="#102F38" d="M0 0h640v288H0z"/>
+ <g stroke="#F5F2EB" stroke-width="1.4" opacity=".24">
+  <circle cx="320" cy="146" r="122"/><circle cx="320" cy="146" r="108"/>
+  <path d="m0 199 144-98m-144 122 144-98m496 74-144-98m144 122-144-98M0 210h125m390 0h125"/>
+ </g>
+ <circle cx="320" cy="168" r="79" fill="#B78B5B"/>
+ <g stroke="#F5F2EB" stroke-width="2.3" stroke-linejoin="round">
+  <path d="M144 64h352v16H144z" fill="url(#cross)"/>
+  <path d="M144 80v138h16V80M496 80v138h-16V80" fill="url(#side)"/>
+  <path d="m181 104-77 114h155l-61-114m261 0 77 114H381l61-114" fill="url(#shine)" stroke-width="1.5"/>
+  <path d="m242 105 38 112h99l-119-112m138 0-38 112h-99l119-112" fill="#F5F2EB" fill-opacity=".22" stroke-width="1.4"/>
+  <g fill="#102F38">
+   <path d="M190 80v9m60-9v9m140-9v9m60-9v9M177 89h26v15h-26zM437 89h26v15h-26zM237 89h26v15h-26zM377 89h26v15h-26z"/>
+   <path d="M303 180h34l-4 38h-26zM319 180v-13l-8-8m-6-2 7 3"/>
+   <path d="M96 218h448v13H96z"/>
+   <path d="M224 231h192v15H224zm-14 15h220v12H210z"/>
+  </g>
+  <path d="M82 231h476"/>
+ </g>
+ <path d="M0 246h224m192 0h224M226 269h188" stroke="#B78B5B" stroke-width="2"/>
+</svg>

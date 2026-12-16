@@ -1,7 +1,3 @@
 [build]
-  base = "."
-  command = "node publicar-gdf.mjs"
-  publish = "dist"
-
-[build.environment]
-  NODE_VERSION = "22"
+  command = ""
+  publish = "."

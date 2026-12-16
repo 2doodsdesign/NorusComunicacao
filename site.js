@@ -42,17 +42,31 @@ if (toggle && menu) {
   });
   mobile.addEventListener('change', () => closeMenu());
 }
-const sectionLinks = [...document.querySelectorAll('.site-header nav a')].filter(link => new URL(link.href).pathname === location.pathname);
+// Os links compartilhados antes da divisão por área ainda abrem o plano imobiliário.
+// Sem script, a própria linha de preço no índice já aponta para o plano.
+const realEstateLink = document.querySelector('.catalog-hub #imobiliario .catalog-link');
+if (realEstateLink) {
+  function openPreviousPlan() {
+    const id = location.hash.slice(1);
+    const plan = document.getElementById(id.replace(/^titulo-/, ''));
+    if (plan?.matches('.catalog-prices a[id]')) location.replace(plan.href);
+    else if (id === 'titulo-planos' || id === 'titulo-experiencia') location.replace(realEstateLink.href + location.hash);
+  }
+  window.addEventListener('hashchange', openPreviousPlan);
+  if (location.hash) openPreviousPlan();
+}
+
+const sectionLinks = [...document.querySelectorAll('.site-header nav a')].map(link => {
+  const id = link.dataset.section || (link.pathname === location.pathname && link.hash.slice(1));
+  return { link, target: id && document.getElementById(id) };
+}).filter(item => item.target);
 let frame;
 function updateNavigation() {
   frame = undefined;
   const line = header.offsetHeight + window.innerHeight * .22;
-  const current = sectionLinks.findLast(link => {
-    const target = document.getElementById(link.hash.slice(1));
-    return target && target.getBoundingClientRect().top <= line;
-  });
-  for (const link of sectionLinks) {
-    if (link === current) link.setAttribute('aria-current', 'location');
+  const current = sectionLinks.findLast(({ target }) => target.getBoundingClientRect().top <= line);
+  for (const { link } of sectionLinks) {
+    if (link === current?.link) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
 }

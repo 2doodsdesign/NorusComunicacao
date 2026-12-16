@@ -1,0 +1,206 @@
+/* Seção da home e índice de soluções */
+.catalog, .plan-comparison, .digital-services, .commercial-terms {
+  --space: clamp(3rem, 6vw, 6.25rem);
+  --column-gap: clamp(1.25rem, 2.2vw, 2.25rem);
+}
+.catalog { padding-block: var(--space); border-bottom: 1px solid var(--line); }
+.page-home .catalog, .plan-comparison, .digital-services, .event-stages { scroll-margin-top: -1rem; }
+.catalog-hub { padding-top: clamp(2.25rem, 4vw, 4rem); }
+.catalog-heading, .plans-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+}
+.catalog-heading { margin-bottom: clamp(1.5rem, 2.8vw, 2.5rem); }
+.catalog-heading h1 { font-size: clamp(2.35rem, 4vw, 4rem); }
+.catalog-grid, .plans-grid, .event-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--column-gap, 2rem);
+}
+.catalog-item, .catalog-link, .catalog-copy { display: flex; flex-direction: column; }
+.catalog-link, .catalog-copy { flex: 1; }
+.catalog-link { text-decoration: none; }
+.catalog-art { overflow: hidden; background: var(--petroleum); }
+.solution-art { width: 100%; }
+.catalog-art .solution-art { transition: transform 320ms ease; }
+.catalog-copy { padding-block: 1.5rem .75rem; }
+.catalog-copy :is(h2, h3) { font-size: clamp(1.7rem, 2.3vw, 2.3rem); color: var(--petroleum); }
+.catalog-statement { font-size: clamp(1.06rem, 1.35vw, 1.3rem); font-weight: 500; line-height: 1.45; margin-block: .9rem .75rem; text-wrap: pretty; }
+.catalog-copy .muted { margin-bottom: 1.5rem; line-height: 1.6; }
+.catalog-action {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .9rem .4rem .2rem 0;
+  border-top: 2px solid var(--bronze);
+  color: var(--petroleum);
+  font-size: .9375rem;
+  font-weight: 600;
+}
+.catalog-action span { font-size: 1.55rem; line-height: 1; transition: transform 240ms ease; }
+.catalog-link:is(:hover,:focus-visible) .catalog-action { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-link:is(:hover,:focus-visible) .solution-art { transform: scale(1.035); }
+  .catalog-link:is(:hover,:focus-visible) .catalog-action span { transform: translateX(.3rem); }
+}
+.catalog-prices a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .15rem .75rem;
+  padding-block: .72rem;
+  border-top: 1px solid var(--line);
+  font-size: .875rem;
+  text-decoration: none;
+}
+.catalog-prices a span:last-child { font-weight: 500; }
+.catalog-prices a:is(:hover,:focus-visible,:target) { color: var(--petroleum); text-decoration: underline; }
+.catalog-prices a:target { background: var(--surface); }
+.catalog-shortcut { align-self: start; margin-top: .3rem; }
+.catalog-note { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 3rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.catalog-note p { flex: 1 1 32rem; color: var(--muted); font-size: .9375rem; }
+.catalog-hub + .solutions-list { padding-top: clamp(3rem,6vw,6rem); }
+
+/* Abertura das três páginas comerciais */
+.vertical-intro { background: var(--petroleum); color: var(--paper); }
+.vertical-layout {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  gap: clamp(1.5rem,4.5vw,5rem);
+  align-items: center;
+  padding-block: clamp(2rem,4.5vw,4.75rem) clamp(3rem,5vw,5.5rem);
+}
+.vertical-intro .back-link { margin-bottom: clamp(1rem,2vw,1.8rem); }
+.vertical-intro .back-link::before { content: '←'; display: inline-block; margin-right: .55rem; }
+.vertical-intro h1 { font-size: clamp(2.2rem,4.55vw,4.4rem); }
+.vertical-statement { margin-top: 1.25rem; font-size: clamp(1.25rem,1.8vw,1.7rem); font-weight: 500; line-height: 1.35; max-width: 34ch; text-wrap: pretty; }
+.vertical-description { color: #D6DFDC; margin-top: 1rem; max-width: 56ch; font-size: 1.0625rem; }
+.vertical-intro :focus-visible, .offer-highlight :focus-visible { outline-color: var(--paper); }
+.vertical-intro .button, .offer-highlight .button { background: var(--bronze); color: var(--ink); }
+.vertical-intro .button:hover, .offer-highlight .button:hover { background: var(--paper); }
+.event-stages { padding-top: clamp(3rem,5vw,5rem); }
+.event-stages h2 { font-size: clamp(1.65rem,2.4vw,2.35rem); margin-bottom: .8rem; }
+.event-stages > div { padding-top: 1.15rem; border-top: 3px solid var(--bronze); }
+.event-stages p { color: var(--muted); }
+
+/* Preços e escopos */
+.plan-comparison { padding-top: var(--space); }
+.plans-intro { max-width: 52rem; margin-top: 1.25rem; color: var(--muted); font-size: 1.075rem; text-wrap: pretty; }
+.plans-grid { gap: clamp(1rem,1.6vw,1.65rem); margin-top: 2rem; }
+.offer {
+  --plan-line: #c8c5bb;
+  --plan-accent: var(--petroleum);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem,2vw,2rem);
+  background: var(--surface);
+  border-top: 4px solid transparent;
+}
+.offer-highlight { --plan-accent: var(--paper); --plan-line: #52717a; background: var(--petroleum); color: var(--paper); }
+.offer-highlight, .offer:target { border-top-color: var(--bronze); }
+.offer-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.offer-heading h3 { font-size: clamp(1.65rem,2.3vw,2.25rem); color: var(--plan-accent); }
+.recommendation { color: var(--ink); background: var(--bronze); padding: .22rem .55rem; font-weight: 600; font-size: .8rem; }
+.plan-scale { margin-top: .45rem; font-weight: 500; }
+.plan-price {
+  color: var(--plan-accent);
+  font-size: clamp(2rem,2.75vw,2.8rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+  padding-block: 1rem;
+  margin-top: 1.2rem;
+  border-block: 1px solid var(--plan-line);
+}
+.plan-price span { font-size: .975rem; letter-spacing: 0; font-weight: 400; margin-left: .18rem; }
+.plan-rates { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.25rem 0 .65rem; border-top: 1px solid var(--plan-line); padding-top: 1rem; }
+.plan-rates > div { flex: 1 0 auto; }
+.plan-rates dt, .plan-total { font-size: .875rem; }
+.plan-rates dd { color: var(--plan-accent); margin: .2rem 0 0; font-size: clamp(1.4rem,2vw,2rem); line-height: 1.24; font-weight: 600; letter-spacing: -.02em; }
+.plan-total { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 .4rem; }
+.plan-total strong { white-space: nowrap; font-weight: 600; }
+.plan-note { font-size: .8125rem; margin-top: .5rem; color: var(--muted); border-bottom: 1px solid var(--plan-line); padding-bottom: 1rem; text-wrap: pretty; }
+.offer-highlight .plan-note { color: #D6DFDC; }
+.offer ul, .commercial-terms ul { display: grid; gap: .8rem; list-style: none; align-content: start; }
+.offer ul { margin-block: 1.25rem 1.8rem; }
+.offer li, .commercial-terms li { position: relative; padding-left: 1.2rem; line-height: 1.55; }
+.offer li::before, .commercial-terms li::before { content: ''; position: absolute; top: .72em; left: 0; width: .6rem; height: 2px; background: var(--bronze); }
+.offer strong { font-weight: 600; }
+.offer .plan-request { width: 100%; margin-top: auto; }
+.proposal-hint { margin-top: 1.4rem; font-size: .9375rem; color: var(--muted); }
+.plans-terms { display: flex; flex-wrap: wrap; gap: 1rem 3rem; border-top: 1px solid var(--line); padding-top: 1.4rem; margin-top: 1.4rem; color: var(--muted); font-size: .9375rem; }
+.plans-terms p { flex: 1 1 22rem; }
+.property-example { display: grid; grid-template-columns: 12rem 1fr; align-items: center; gap: 2.5rem; margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 3rem; }
+.property-example .eyebrow { margin-bottom: .65rem; }
+.property-example h3 + p { margin-block: .7rem .25rem; max-width: 44rem; color: var(--muted); }
+
+/* Serviços de perfil, produção avulsa e condições */
+.digital-services, .commercial-terms > .shell { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2.25fr); gap: 2rem clamp(2rem,5vw,5rem); }
+.digital-services { border-top: 1px solid var(--line); padding-top: var(--space); margin-top: var(--space); }
+.digital-services h2, .commercial-terms h2 { font-size: clamp(1.9rem,2.65vw,2.75rem); }
+.digital-services .muted, .commercial-terms .text-link { margin-top: 1rem; }
+.service-rates { align-self: start; list-style: none; }
+.service-rates li { display: grid; align-items: baseline; grid-template-columns: 1fr auto auto; gap: .4rem 1.65rem; border-top: 1px solid var(--line); padding-block: .7rem; }
+.service-rates strong { color: var(--petroleum); font-weight: 600; }
+.service-request { font-size: .875rem; }
+.service-groups details { border-top: 1px solid var(--line); }
+.service-groups details:last-child, .digital-services > .service-rates { border-bottom: 1px solid var(--line); }
+.service-groups summary { list-style: none; display: flex; gap: 1rem; justify-content: space-between; cursor: pointer; align-items: center; padding-block: 1.2rem; color: var(--petroleum); font-size: 1.25rem; font-weight: 600; }
+.service-groups summary::-webkit-details-marker { display: none; }
+.service-groups summary::after { content: '+'; font-size: 1.75rem; font-weight: 400; line-height: 1; }
+.service-groups details[open] summary::after { content: '−'; }
+@media (hover: hover) {
+  .service-groups summary:hover { color: var(--muted); }
+}
+.commercial-terms { margin-top: var(--space); padding-block: var(--space); }
+.commercial-terms ul { max-width: 47rem; }
+
+@media (max-width: 69rem) {
+  .plans-grid { grid-template-columns: 1fr; }
+  .offer { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.6rem 2.4rem; }
+  .offer ul { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+  .offer .plan-request { align-self: end; }
+  .digital-services, .commercial-terms > .shell { grid-template-columns: 1fr; }
+  .digital-services .muted { max-width: 42rem; }
+}
+@media (max-width: 60rem) {
+  .catalog-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+  .catalog-link { display: grid; grid-template-columns: .9fr 1.1fr; gap: 2rem; align-items: center; }
+  .catalog-art { display: grid; align-items: center; min-height: 100%; }
+  .catalog-copy { padding-block: .25rem; }
+  .catalog-prices { margin-top: .875rem; }
+  .vertical-layout { grid-template-columns: 1fr .8fr; }
+  .vertical-intro h1 { font-size: clamp(2.2rem,4vw,2.75rem); }
+  .event-stages { gap: 1.25rem; }
+}
+@media (max-width: 48rem) {
+  .vertical-layout { grid-template-columns: 1fr; gap: 1.2rem; padding-block: 1.6rem; }
+  .vertical-layout .solution-art { max-width: 24rem; margin-inline: auto; }
+  .vertical-intro h1 { font-size: clamp(2rem,8.5vw,2.8rem); }
+  .vertical-description { font-size: 1rem; }
+  .vertical-statement { margin-top: .85rem; }
+  .property-example { grid-template-columns: 9rem 1fr; gap: 1.5rem; }
+  .event-stages { grid-template-columns: 1fr; }
+  .offer { display: flex; gap: 0; }
+  .offer ul { margin-block: 1.1rem 1.5rem; }
+  .offer-heading h3 { font-size: 1.75rem; }
+  .recommendation { font-size: .75rem; }
+}
+@media (max-width: 42rem) {
+  .catalog-link { display: flex; gap: 1rem; align-items: stretch; }
+  .catalog-art { min-height: 0; }
+  .catalog-copy .muted { margin-bottom: 1rem; }
+  .catalog-statement { margin-block: .65rem; }
+  .catalog-prices { margin-top: .3rem; }
+  .catalog-hub .catalog-item + .catalog-item { border-top: 1px solid var(--line); padding-top: 1.75rem; }
+  .property-example { grid-template-columns: 1fr; gap: 1.2rem; }
+  .property-example img { width: min(100%,15rem); }
+  .service-rates li { grid-template-columns: 1fr auto; gap: .2rem 1rem; }
+  .service-rates li > span { grid-column: 1 / -1; }
+  .service-rates strong { font-size: .9375rem; }
+  .service-request { justify-self: end; }
+}
