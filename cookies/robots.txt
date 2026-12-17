@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gdfinteligencia.netlify.app/sitemap.xml
